@@ -11,6 +11,7 @@ const playerStatus = document.getElementById("player-status");
 const lyricsTitle = document.getElementById("lyrics-title");
 const lyricsContent = document.getElementById("lyrics-content");
 const lyricsSource = document.getElementById("lyrics-source");
+const albumQuote = document.querySelector(".album-quote");
 
 let selected = 0;
 let playbackAttempt = 0;
@@ -54,6 +55,7 @@ async function loadLyrics(track) {
   const request = new AbortController();
   lyricsRequest = request;
   lyricsTitle.textContent = track.title;
+  albumQuote.textContent = "";
   lyricsContent.setAttribute("aria-busy", "true");
 
   const message = document.createElement("p");
@@ -64,7 +66,11 @@ async function loadLyrics(track) {
     const response = await fetch(track.lyrics, { signal: request.signal });
     if (!response.ok) throw new Error("Lyrics unavailable");
     const text = await response.text();
-    if (!request.signal.aborted) lyricsContent.replaceChildren(renderLyrics(text));
+    if (request.signal.aborted) return;
+    const stanzas = renderLyrics(text);
+    const firstLine = stanzas.querySelector("p")?.firstChild?.textContent;
+    albumQuote.textContent = firstLine ? "“" + firstLine + "”" : "";
+    lyricsContent.replaceChildren(stanzas);
   } catch {
     if (request.signal.aborted) return;
     message.textContent = "歌词暂时无法加载。";

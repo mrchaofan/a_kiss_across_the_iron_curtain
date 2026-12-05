@@ -63,7 +63,7 @@ nav .repo-link { gap: 5px; padding-left: clamp(16px, 2.4vw, 32px); position: rel
 .meta-dot { color: #a28f7f; }
 h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(56px, 6.85vw, 100px); line-height: .92; letter-spacing: -.023em; text-transform: uppercase; }
 h1 span { display: block; }
-.album-quote { margin: 16px 0 0; color: #d0c5b2; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: clamp(22px, 2.1vw, 31px); line-height: 1.2; }
+.album-quote { margin: 16px 0 0; min-height: 1.2em; color: #d0c5b2; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: clamp(22px, 2.1vw, 31px); line-height: 1.2; }
 .artwork { grid-area: art; align-self: center; margin: 0; min-width: 0; }
 .sleeve-stage { display: block; position: relative; width: 100%; aspect-ratio: 1.34; isolation: isolate; }
 .vinyl, .sleeve { position: absolute; display: block; }
