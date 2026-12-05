@@ -12,6 +12,17 @@ const lyricsTitle = document.getElementById("lyrics-title");
 const lyricsContent = document.getElementById("lyrics-content");
 const lyricsSource = document.getElementById("lyrics-source");
 const albumQuote = document.querySelector(".album-quote");
+const booklet = document.querySelector(".booklet");
+const readerHead = document.querySelector(".reader-head");
+const lyricsPanel = document.getElementById("lyrics");
+const scorePanel = document.getElementById("score");
+const scoreTitle = document.getElementById("score-title");
+const scoreMeta = document.getElementById("score-meta");
+const scoreSource = document.getElementById("score-source");
+const scoreFull = document.getElementById("score-full");
+const scoreImage = document.getElementById("score-image");
+const scoreNarrow = document.getElementById("score-narrow");
+const scoreFrame = document.querySelector(".score-frame");
 
 let selected = 0;
 let playbackAttempt = 0;
@@ -141,6 +152,32 @@ function togglePlayback() {
   }
 }
 
+function updateReader() {
+  const hash = location.hash;
+  if (hash && hash !== "#lyrics" && hash !== "#score") return;
+  const showScore = hash === "#score";
+  lyricsPanel.hidden = lyricsSource.hidden = showScore;
+  scorePanel.hidden = scoreSource.hidden = !showScore;
+  booklet.classList.toggle("reading-score", showScore);
+  for (const link of readerHead.querySelectorAll("nav a")) {
+    if (link.hash === (showScore ? "#score" : "#lyrics")) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  if (hash) readerHead.scrollIntoView({ block: "start" });
+}
+
+function updateScore(track) {
+  scoreTitle.textContent = track.title;
+  scoreMeta.textContent = track.scoreMeta;
+  scoreSource.href = track.abc;
+  scoreFull.href = track.score;
+  scoreNarrow.srcset = track.scoreNarrow;
+  scoreImage.alt = track.title + " 的人声、器乐双声部五线谱及和弦标记";
+  scoreImage.src = track.score;
+  scoreFrame.scrollTop = 0;
+  scoreFrame.scrollLeft = 0;
+}
+
 function selectTrack(index, play = true) {
   ++playbackAttempt;
   selected = index;
@@ -155,6 +192,7 @@ function selectTrack(index, play = true) {
   playerStatus.textContent = "";
   playerTitle.textContent = track.title;
   lyricsSource.href = track.lyrics;
+  updateScore(track);
   updatePosition(0);
   updateButtons();
   loadLyrics(track);
@@ -227,3 +265,5 @@ audio.addEventListener("ended", () => {
 });
 
 selectTrack(0, false);
+window.addEventListener("hashchange", updateReader);
+updateReader();

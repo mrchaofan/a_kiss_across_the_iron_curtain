@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#191916">
-  <meta name="description" content="在线收听 A Kiss Across the Iron Curtain 的两首英文对唱，阅读完整歌词。">
+  <meta name="description" content="在线收听 A Kiss Across the Iron Curtain 的两首英文对唱，阅读歌词和双声部乐谱。">
   <title>A Kiss Across the Iron Curtain · 铁幕之吻</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f46851'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23191916'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%23f46851'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,7 +29,7 @@
     <div class="wrap masthead">
       <a class="brand" href="#player"><svg aria-hidden="true"><use href="#i-record"/></svg>铁幕之吻</a>
       <nav aria-label="页面导航">
-        <a href="#player">播放器</a><a href="#lyrics">歌词</a>
+        <a href="#player">播放器</a><a href="#lyrics">歌词</a><a href="#score">乐谱</a>
         <a class="repo-link" href="https://github.com/mrchaofan/a_kiss_across_the_iron_curtain">GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
     </div>
@@ -74,24 +74,47 @@
         <section class="tracklist" aria-labelledby="tracks-heading">
           <div class="section-head"><h2 id="tracks-heading">曲目</h2><span class="section-meta">2 首 · 6:56</span></div>
           <div class="tracks">
-            <button type="button" class="track" data-track="1" data-title="A Kiss Across the Iron Curtain" data-duration="189.26" data-audio="assets/track-i.mp3" data-lyrics="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain.txt?v=2" aria-current="true">
+            <button type="button" class="track" data-track="1" data-title="A Kiss Across the Iron Curtain" data-duration="189.26" data-audio="assets/track-i.mp3" data-lyrics="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain.txt?v=2"
+              data-score="scores/score-120.svg" data-score-narrow="scores/score-120-narrow.svg" data-abc="scores/A%20Kiss%20Across%20the%20Iron%20Curtain.abc" data-score-meta="C 小调 · 4/4 拍 · ♩ = 120" aria-current="true">
               <span class="track-number" aria-hidden="true"><span>01</span><svg class="track-play"><use href="#i-play"/></svg><svg class="track-pause"><use href="#i-pause"/></svg></span>
               <span class="track-name" lang="en">A Kiss Across the Iron Curtain</span><span class="track-time">3:09</span>
             </button>
-            <button type="button" class="track" data-track="2" data-title="A Kiss Across the Iron Curtain II" data-duration="226.54" data-audio="assets/track-ii.mp3" data-lyrics="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain%20II.txt?v=2">
+            <button type="button" class="track" data-track="2" data-title="A Kiss Across the Iron Curtain II" data-duration="226.54" data-audio="assets/track-ii.mp3" data-lyrics="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain%20II.txt?v=2"
+              data-score="scores/score-128.svg" data-score-narrow="scores/score-128-narrow.svg" data-abc="scores/A%20Kiss%20Across%20the%20Iron%20Curtain%20II.abc" data-score-meta="C 小调 · 4/4 拍，含一小节 2/4 拍 · ♩ = 128">
               <span class="track-number" aria-hidden="true"><span>02</span><svg class="track-play"><use href="#i-play"/></svg><svg class="track-pause"><use href="#i-pause"/></svg></span>
               <span class="track-name" lang="en">A Kiss Across the Iron Curtain II</span><span class="track-time">3:46</span>
             </button>
           </div>
         </section>
-        <section id="lyrics" aria-labelledby="lyrics-heading">
-          <div class="section-head"><h2 id="lyrics-heading">歌词</h2><a class="text-link" id="lyrics-source" href="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain.txt?v=2" target="_blank" rel="noopener">歌词原文<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-          <p id="lyrics-title" lang="en">A Kiss Across the Iron Curtain</p>
-          <div id="lyrics-content" lang="en"></div>
-        </section>
+        <div class="reader">
+          <div class="section-head reader-head">
+            <nav class="reader-tabs" aria-label="曲目内容">
+              <a href="#lyrics" aria-current="location">歌词</a><a href="#score">乐谱</a>
+            </nav>
+            <a class="text-link" id="lyrics-source" href="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain.txt?v=2" target="_blank" rel="noopener">歌词原文<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="text-link" id="score-source" href="scores/A%20Kiss%20Across%20the%20Iron%20Curtain.abc" download hidden>下载 ABC <span aria-hidden="true">↓</span></a>
+          </div>
+          <section id="lyrics" aria-label="歌词">
+            <h2 id="lyrics-title" lang="en">A Kiss Across the Iron Curtain</h2>
+            <div id="lyrics-content" lang="en"></div>
+          </section>
+          <section id="score" aria-label="乐谱" hidden>
+            <h2 id="score-title" lang="en">A Kiss Across the Iron Curtain</h2>
+            <div class="score-info">
+              <p id="score-meta">C 小调 · 4/4 拍 · ♩ = 120</p>
+              <a class="text-link" id="score-full" href="scores/score-120.svg" target="_blank" rel="noopener">打开全谱<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="score-frame" tabindex="0" role="region" aria-label="双声部五线谱，可滚动阅谱">
+              <picture>
+                <source id="score-narrow" media="(max-width: 600px)" srcset="scores/score-120-narrow.svg">
+                <img id="score-image" src="scores/score-120.svg" loading="lazy" alt="A Kiss Across the Iron Curtain 的人声、器乐双声部五线谱及和弦标记">
+              </picture>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
-    <noscript><p class="wrap no-js">请启用 JavaScript 使用播放器，或直接打开<a href="assets/track-i.mp3">第一首录音</a>、<a href="assets/track-ii.mp3">第二首录音</a>、<a href="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain.txt?v=2">第一首歌词</a>、<a href="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain%20II.txt?v=2">第二首歌词</a>。</p></noscript>
+    <noscript><p class="wrap no-js">可直接打开第一首的<a href="assets/track-i.mp3">录音</a>、<a href="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain.txt?v=2">歌词</a>和<a href="scores/score-120.svg">乐谱</a>，或第二首的<a href="assets/track-ii.mp3">录音</a>、<a href="lyrics/A%20Kiss%20Across%20the%20Iron%20Curtain%20II.txt?v=2">歌词</a>和<a href="scores/score-128.svg">乐谱</a>。</p></noscript>
   </main>
   <footer><div class="wrap footer-inner"><span lang="en">A Kiss Across the Iron Curtain</span><a href="#player">回到播放器 ↑</a></div></footer>
 </body>
